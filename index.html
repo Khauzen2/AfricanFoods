@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>African Foods - Farm Fresh Products</title>
+    <title>African Foods - Premium Meat Products</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -23,6 +23,7 @@
             --gray: #777;
             --light-gray: #eee;
             --white: #ffffff;
+            --meat: #D32F2F;
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         }
 
@@ -163,6 +164,7 @@
             transition: all 0.3s;
             border: 2px solid var(--primary);
             font-size: 1.1rem;
+            cursor: pointer;
         }
 
         .btn:hover {
@@ -178,6 +180,16 @@
         }
 
         .btn-whatsapp:hover {
+            background-color: transparent;
+            color: var(--white);
+        }
+
+        .btn-meat {
+            background-color: var(--meat);
+            border-color: var(--meat);
+        }
+
+        .btn-meat:hover {
             background-color: transparent;
             color: var(--white);
         }
@@ -243,6 +255,30 @@
             background-color: var(--white);
         }
 
+        .category-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            padding: 10px 20px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
         .products-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -265,6 +301,7 @@
         .product-img {
             height: 200px;
             overflow: hidden;
+            position: relative;
         }
 
         .product-img img {
@@ -276,6 +313,18 @@
 
         .product-card:hover .product-img img {
             transform: scale(1.1);
+        }
+
+        .meat-tag {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--meat);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
         }
 
         .product-info {
@@ -333,10 +382,92 @@
             transition: background-color 0.3s;
             flex-grow: 1;
             margin-left: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
         }
 
         .btn-whatsapp-small:hover {
             background-color: #128C7E;
+        }
+
+        /* Meat Section */
+        .meat-section {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1611252878750-5f5e2f210e0a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .meat-container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .meat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .meat-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .meat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .meat-header {
+            background-color: var(--meat);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .meat-header h3 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .meat-header .price {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .meat-body {
+            padding: 20px;
+        }
+
+        .meat-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .meat-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--light-gray);
+            display: flex;
+            align-items: center;
+        }
+
+        .meat-features li:last-child {
+            border-bottom: none;
+        }
+
+        .meat-features li i {
+            color: var(--primary);
+            margin-right: 10px;
         }
 
         /* Services Section */
@@ -582,6 +713,10 @@
             .counter {
                 font-size: 2rem;
             }
+
+            .meat-grid {
+                grid-template-columns: 1fr;
+            }
         }
 
         @media (max-width: 576px) {
@@ -614,6 +749,10 @@
             .counter-content p {
                 font-size: 1.1rem;
             }
+
+            .meat-container {
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -631,6 +770,7 @@
                 <ul id="navMenu">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#products">Products</a></li>
+                    <li><a href="#meat">Meat Packs</a></li>
                     <li><a href="#services">Services</a></li>
                     <li><a href="#payment">Payment</a></li>
                     <li><a href="#contact">Contact</a></li>
@@ -642,10 +782,10 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <div class="hero-content">
-            <h2>Farm Fresh Products Delivered to You</h2>
-            <p>Quality eggs, poultry, maize, herbs and more straight from our farm to your table</p>
+            <h2>Farm Fresh Products & Premium Meats</h2>
+            <p>Quality eggs, poultry, meat packs, maize, herbs and more straight from our farm to your table</p>
             <div class="btn-container">
-                <a href="#products" class="btn">Shop Now</a>
+                <a href="#meat" class="btn btn-meat">Shop Meat Packs</a>
                 <a href="https://wa.me/27649481362" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> Order via WhatsApp</a>
             </div>
         </div>
@@ -654,7 +794,7 @@
     <!-- Production Counter -->
     <section class="production-counter">
         <div class="counter-content">
-            <p>We produce <span class="counter">5000</span> eggs every <span class="counter">3</span> days</p>
+            <p>We produce <span class="counter">5000</span> eggs and process <span class="counter">300</span> chickens every week</p>
         </div>
     </section>
 
@@ -664,11 +804,51 @@
             <div class="section-title">
                 <h2>Our Products</h2>
             </div>
+            <div class="category-filter">
+                <button class="category-btn active" data-category="all">All Products</button>
+                <button class="category-btn" data-category="meat">Meat & Chicken</button>
+                <button class="category-btn" data-category="eggs">Eggs</button>
+                <button class="category-btn" data-category="grains">Grains</button>
+                <button class="category-btn" data-category="herbs">Vegetables</button>
+            </div>
             <div class="products-grid">
-                <!-- Product 1 -->
-                <div class="product-card">
+                <!-- Meat Products -->
+                <div class="product-card" data-category="meat">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1587049633312-d628ae50a8ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Fresh Eggs">
+                        <img src="images/ChickenMeat.png" alt="Whole Chicken">
+                        <div class="meat-tag">MEAT</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Poultry</div>
+                        <h3 class="product-name">Whole Chicken</h3>
+                        <div class="product-price">R120 / Bird</div>
+                        <div class="product-btns">
+                            <button class="btn-cart">Add to Cart</button>
+                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Whole%20Chicken" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="meat">
+                    <div class="product-img">
+                        <img src="images/ChickenPieces.png" alt="Chicken Pieces">
+                        <div class="meat-tag">MEAT</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Poultry</div>
+                        <h3 class="product-name">Chicken Pieces</h3>
+                        <div class="product-price">R85 / Pack</div>
+                        <div class="product-btns">
+                            <button class="btn-cart">Add to Cart</button>
+                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Chicken%20Pieces" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Original Products -->
+                <div class="product-card" data-category="eggs">
+                    <div class="product-img">
+                        <img src="images/freshfarmeggs.png" alt="Fresh Eggs">
                     </div>
                     <div class="product-info">
                         <div class="product-category">Eggs</div>
@@ -681,26 +861,9 @@
                     </div>
                 </div>
 
-                <!-- Product 2 -->
-                <div class="product-card">
+                <div class="product-card" data-category="grains">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1550547660-3e8b921d8b00?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Live Chickens">
-                    </div>
-                    <div class="product-info">
-                        <div class="product-category">Poultry</div>
-                        <h3 class="product-name">Live Chickens</h3>
-                        <div class="product-price">R120 / Bird</div>
-                        <div class="product-btns">
-                            <button class="btn-cart">Add to Cart</button>
-                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Live%20Chickens" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Product 3 -->
-                <div class="product-card">
-                    <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1607244104777-9d3a1f5e85f2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Maize">
+                        <img src="images/freshfarmmaize.png" alt="Maize">
                     </div>
                     <div class="product-info">
                         <div class="product-category">Grains</div>
@@ -713,19 +876,131 @@
                     </div>
                 </div>
 
-                <!-- Product 4 -->
-                <div class="product-card">
+                <!-- More Meat Products -->
+                <div class="product-card" data-category="meat">
                     <div class="product-img">
-                        <img src="https://images.unsplash.com/photo-1519690889869-f28e6e2b5e05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="Herbs">
+                        <img src="images/freshfarmbeefcuts.png" alt="Beef Cuts">
+                        <div class="meat-tag">MEAT</div>
                     </div>
                     <div class="product-info">
-                        <div class="product-category">Herbs</div>
-                        <h3 class="product-name">Healthy Herbs</h3>
+                        <div class="product-category">Beef</div>
+                        <h3 class="product-name">Beef Cuts</h3>
+                        <div class="product-price">R150 / Kg</div>
+                        <div class="product-btns">
+                            <button class="btn-cart">Add to Cart</button>
+                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Beef%20Cuts" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="meat">
+                    <div class="product-img">
+                        <img src="images/freshfarmlambchops.png" alt="Lamb Chops">
+                        <div class="meat-tag">MEAT</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Lamb</div>
+                        <h3 class="product-name">Lamb Chops</h3>
+                        <div class="product-price">R180 / Kg</div>
+                        <div class="product-btns">
+                            <button class="btn-cart">Add to Cart</button>
+                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Lamb%20Chops" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="herbs">
+                    <div class="product-img">
+                        <img src="images/freshfarmvegetables.png" alt="Herbs">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Vegetables</div>
+                        <h3 class="product-name">Quality Vegetables</h3>
                         <div class="product-price">R30 / Bundle</div>
                         <div class="product-btns">
                             <button class="btn-cart">Add to Cart</button>
                             <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Healthy%20Herbs" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
                         </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="meat">
+                    <div class="product-img">
+                        <img src="images/freshfarmsausages.png" alt="Sausages">
+                        <div class="meat-tag">MEAT</div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Processed</div>
+                        <h3 class="product-name">Farm Sausages</h3>
+                        <div class="product-price">R95 / Kg</div>
+                        <div class="product-btns">
+                            <button class="btn-cart">Add to Cart</button>
+                            <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20Farm%20Sausages" class="btn-whatsapp-small"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meat Section -->
+    <section class="meat-section" id="meat">
+        <div class="container meat-container">
+            <div class="section-title">
+                <h2>Premium Meat Packs</h2>
+            </div>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 1.2rem;">
+                Our specially curated meat packs offer the best value with farm-fresh quality
+            </p>
+            <div class="meat-grid">
+                <div class="meat-card">
+                    <div class="meat-header">
+                        <h3>Family Pack</h3>
+                        <div class="price">R450</div>
+                    </div>
+                    <div class="meat-body">
+                        <ul class="meat-features">
+                            <li><i class="fas fa-check-circle"></i> 2 Whole Chickens</li>
+                            <li><i class="fas fa-check-circle"></i> 2kg Chicken Pieces</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Beef Stew</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Farm Sausages</li>
+                            <li><i class="fas fa-check-circle"></i> Free 12 Eggs</li>
+                        </ul>
+                        <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20the%20Family%20Meat%20Pack" class="btn btn-meat" style="width: 100%;">Order Now</a>
+                    </div>
+                </div>
+                
+                <div class="meat-card">
+                    <div class="meat-header">
+                        <h3>Chicken Lover</h3>
+                        <div class="price">R380</div>
+                    </div>
+                    <div class="meat-body">
+                        <ul class="meat-features">
+                            <li><i class="fas fa-check-circle"></i> 3 Whole Chickens</li>
+                            <li><i class="fas fa-check-circle"></i> 3kg Chicken Pieces</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Chicken Wings</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Chicken Livers</li>
+                            <li><i class="fas fa-check-circle"></i> Free 6 Eggs</li>
+                        </ul>
+                        <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20the%20Chicken%20Lover%20Pack" class="btn btn-meat" style="width: 100%;">Order Now</a>
+                    </div>
+                </div>
+                
+                <div class="meat-card">
+                    <div class="meat-header">
+                        <h3>Mixed Grill</h3>
+                        <div class="price">R650</div>
+                    </div>
+                    <div class="meat-body">
+                        <ul class="meat-features">
+                            <li><i class="fas fa-check-circle"></i> 1kg Beef Steak</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Lamb Chops</li>
+                            <li><i class="fas fa-check-circle"></i> 1kg Chicken Breasts</li>
+                            <li><i class="fas fa-check-circle"></i> 2kg Farm Sausages</li>
+                            <li><i class="fas fa-check-circle"></i> Free Marinade & Herbs</li>
+                        </ul>
+                        <a href="https://wa.me/27649481362?text=I%20want%20to%20order%20the%20Mixed%20Grill%20Pack" class="btn btn-meat" style="width: 100%;">Order Now</a>
                     </div>
                 </div>
             </div>
@@ -890,8 +1165,8 @@
                     <ul class="footer-links">
                         <li><a href="#home">Home</a></li>
                         <li><a href="#products">Products</a></li>
+                        <li><a href="#meat">Meat Packs</a></li>
                         <li><a href="#services">Services</a></li>
-                        <li><a href="#payment">Payment</a></li>
                         <li><a href="#contact">Contact</a></li>
                     </ul>
                 </div>
@@ -899,10 +1174,10 @@
                     <h3>Products</h3>
                     <ul class="footer-links">
                         <li><a href="#">Fresh Eggs</a></li>
-                        <li><a href="#">Live Chickens</a></li>
-                        <li><a href="#">Maize</a></li>
-                        <li><a href="#">Healthy Herbs</a></li>
-                        <li><a href="#">Farm Vegetables</a></li>
+                        <li><a href="#">Chicken & Meat</a></li>
+                        <li><a href="#">Meat Packs</a></li>
+                        <li><a href="#">Maize & Grains</a></li>
+                        <li><a href="#">Herbs & Vegetables</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
@@ -943,21 +1218,19 @@
 
         counters.forEach(counter => {
             const updateCount = () => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
+                const target = +counter.textContent;
+                const count = +counter.textContent;
                 
                 const inc = target / speed;
                 
                 if(count < target) {
-                    counter.innerText = Math.ceil(count + inc);
+                    counter.textContent = Math.ceil(count + inc);
                     setTimeout(updateCount, 1);
                 } else {
-                    counter.innerText = target;
+                    counter.textContent = target;
                 }
             }
             
-            counter.setAttribute('data-target', counter.innerText);
-            counter.innerText = '0';
             updateCount();
         });
 
@@ -989,6 +1262,41 @@
                     top: targetElement.offsetTop - 80,
                     behavior: 'smooth'
                 });
+            });
+        });
+
+        // Category Filter
+        const categoryBtns = document.querySelectorAll('.category-btn');
+        const productCards = document.querySelectorAll('.product-card');
+
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                categoryBtns.forEach(b => b.classList.remove('active'));
+                
+                // Add active class to clicked button
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                
+                // Show/hide products based on category
+                productCards.forEach(card => {
+                    if(category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Add to Cart Functionality
+        const addToCartBtns = document.querySelectorAll('.btn-cart');
+        addToCartBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const productCard = btn.closest('.product-card');
+                const productName = productCard.querySelector('.product-name').textContent;
+                alert(`${productName} added to cart! Proceed to checkout.`);
             });
         });
     </script>
